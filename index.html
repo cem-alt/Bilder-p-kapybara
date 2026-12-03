@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>kapybara bilder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Rubrik i mitten */
+    .rubrik {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-top: 20px;
+      margin-bottom: 60px;
+      color: #000000;
+      animation: fadeInDown 1s ease-out forwards;
+      transition: transform 0.3s ease;
+    }
+
+    .rubrik:hover {
+      transform: scale(1.05);
+    }
+
+    /* Behållaren som fördelar utrymmet jämnt mellan de tre kolumnerna */
+    .storlekar-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      box-sizing: border-box;
+      gap: 30px;
+    }
+
+    /* Varje kolumn får en flexibel bredd så att inget hamnar utanför skärmen */
+    .kolumn {
+      flex: 1;
+      min-width: 0; /* Hindrar breda bilder från att trycka ut kolumnen ur skärmen */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    .kolumn:nth-child(1) {
+      animation-delay: 0.3s;
+    }
+    .kolumn:nth-child(2) {
+      animation-delay: 0.6s;
+    }
+    .kolumn:nth-child(3) {
+      animation-delay: 0.9s;
+    }
+
+    .storlek-text {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #000000;
+      margin-bottom: 15px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .kolumn:hover .storlek-text {
+      transform: translateY(-5px);
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .kapybara-bild {
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .kapybara-bild:hover {
+      transform: scale(1.04);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Proportionerna behålls, men skalas ner automatiskt så att allt ryms i fönstret */
+    .bild-100 {
+      width: 100px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .bild-500 {
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .bild-2000 {
+      width: 100%;
+      aspect-ratio: 2 / 1;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="rubrik">kapybara bilder</h1>
+
+  <div class="storlekar-container">
+    
+    <!-- Vänster: 100x100 -->
+    <div class="kolumn">
+      <div class="storlek-text">100x100</div>
+      <img src="Kapybara-Kolmården 100x100.png" alt="Kapybara 100x100" class="kapybara-bild bild-100">
+    </div>
+
+    <!-- Mitten: 500x500 -->
+    <div class="kolumn">
+      <div class="storlek-text">500x500</div>
+      <img src="Kapybara_Kolmården 500x500.png" alt="Kapybara 500x500" class="kapybara-bild bild-500">
+    </div>
+
+    <!-- Höger: 2000x1000 -->
+    <div class="kolumn">
+      <div class="storlek-text">2000x1000</div>
+      <img src="Kapybara_Kolmården 2000x1000.png" alt="Kapybara 2000x1000" class="kapybara-bild bild-2000">
+    </div>
+
+  </div>
+
+</body>
+</html>
